@@ -14,6 +14,168 @@ export type Database = {
   }
   public: {
     Tables: {
+      actividades: {
+        Row: {
+          barrio_id: string | null
+          created_at: string
+          desde: string | null
+          edad: string | null
+          enlace: string | null
+          estado: string
+          fecha_revision: string | null
+          fuente: string | null
+          hasta: string | null
+          id: string
+          id_origen: string
+          latitud: number | null
+          longitud: number | null
+          lugar_agenda: string | null
+          lugar_id: string | null
+          precio: string | null
+          tipo: string | null
+          titulo: string
+        }
+        ComputedFields: never
+        Insert: {
+          barrio_id?: string | null
+          created_at?: string
+          desde?: string | null
+          edad?: string | null
+          enlace?: string | null
+          estado?: string
+          fecha_revision?: string | null
+          fuente?: string | null
+          hasta?: string | null
+          id?: string
+          id_origen: string
+          latitud?: number | null
+          longitud?: number | null
+          lugar_agenda?: string | null
+          lugar_id?: string | null
+          precio?: string | null
+          tipo?: string | null
+          titulo: string
+        }
+        Update: {
+          barrio_id?: string | null
+          created_at?: string
+          desde?: string | null
+          edad?: string | null
+          enlace?: string | null
+          estado?: string
+          fecha_revision?: string | null
+          fuente?: string | null
+          hasta?: string | null
+          id?: string
+          id_origen?: string
+          latitud?: number | null
+          longitud?: number | null
+          lugar_agenda?: string | null
+          lugar_id?: string | null
+          precio?: string | null
+          tipo?: string | null
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "actividades_barrio_id_fkey"
+            columns: ["barrio_id"]
+            isOneToOne: false
+            referencedRelation: "barrios"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "actividades_lugar_id_fkey"
+            columns: ["lugar_id"]
+            isOneToOne: false
+            referencedRelation: "lugares"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      barrios: {
+        Row: {
+          ambiente: string | null
+          centro_civico: string | null
+          centro_salud: string | null
+          created_at: string
+          descripcion: string | null
+          etiquetas: string | null
+          fecha_revision: string | null
+          fuente: string | null
+          id: string
+          latitud: number | null
+          longitud: number | null
+          nombre: string
+          transporte: string | null
+          ubicacion: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ambiente?: string | null
+          centro_civico?: string | null
+          centro_salud?: string | null
+          created_at?: string
+          descripcion?: string | null
+          etiquetas?: string | null
+          fecha_revision?: string | null
+          fuente?: string | null
+          id?: string
+          latitud?: number | null
+          longitud?: number | null
+          nombre: string
+          transporte?: string | null
+          ubicacion?: string | null
+        }
+        Update: {
+          ambiente?: string | null
+          centro_civico?: string | null
+          centro_salud?: string | null
+          created_at?: string
+          descripcion?: string | null
+          etiquetas?: string | null
+          fecha_revision?: string | null
+          fuente?: string | null
+          id?: string
+          latitud?: number | null
+          longitud?: number | null
+          nombre?: string
+          transporte?: string | null
+          ubicacion?: string | null
+        }
+        Relationships: []
+      }
+      cosas_de_aqui: {
+        Row: {
+          created_at: string
+          fecha_revision: string | null
+          fuente: string | null
+          id: string
+          texto: string | null
+          tipo: string | null
+          titulo: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          fecha_revision?: string | null
+          fuente?: string | null
+          id?: string
+          texto?: string | null
+          tipo?: string | null
+          titulo: string
+        }
+        Update: {
+          created_at?: string
+          fecha_revision?: string | null
+          fuente?: string | null
+          id?: string
+          texto?: string | null
+          tipo?: string | null
+          titulo?: string
+        }
+        Relationships: []
+      }
       demo_profiles: {
         Row: {
           arrival: string
@@ -65,6 +227,127 @@ export type Database = {
           sample_key?: string
         }
         Relationships: []
+      }
+      lugares: {
+        Row: {
+          barrio_id: string | null
+          created_at: string
+          direccion: string | null
+          fecha_revision: string | null
+          fuente: string | null
+          horario: string | null
+          id: string
+          latitud: number | null
+          longitud: number | null
+          nombre: string
+          tipo: string | null
+          web: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          barrio_id?: string | null
+          created_at?: string
+          direccion?: string | null
+          fecha_revision?: string | null
+          fuente?: string | null
+          horario?: string | null
+          id?: string
+          latitud?: number | null
+          longitud?: number | null
+          nombre: string
+          tipo?: string | null
+          web?: string | null
+        }
+        Update: {
+          barrio_id?: string | null
+          created_at?: string
+          direccion?: string | null
+          fecha_revision?: string | null
+          fuente?: string | null
+          horario?: string | null
+          id?: string
+          latitud?: number | null
+          longitud?: number | null
+          nombre?: string
+          tipo?: string | null
+          web?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lugares_barrio_id_fkey"
+            columns: ["barrio_id"]
+            isOneToOne: false
+            referencedRelation: "barrios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      planes: {
+        Row: {
+          categorias: string[]
+          created_at: string
+          descripcion: string | null
+          espacio: string | null
+          fecha_revision: string | null
+          formatos: string[]
+          fuente: string | null
+          id: string
+          ideal_conocer_gente: boolean
+          lugar_id: string | null
+          precio: string | null
+          se_repite_cada_semana: boolean
+          titulo: string
+          zona_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          categorias?: string[]
+          created_at?: string
+          descripcion?: string | null
+          espacio?: string | null
+          fecha_revision?: string | null
+          formatos?: string[]
+          fuente?: string | null
+          id?: string
+          ideal_conocer_gente?: boolean
+          lugar_id?: string | null
+          precio?: string | null
+          se_repite_cada_semana?: boolean
+          titulo: string
+          zona_id?: string | null
+        }
+        Update: {
+          categorias?: string[]
+          created_at?: string
+          descripcion?: string | null
+          espacio?: string | null
+          fecha_revision?: string | null
+          formatos?: string[]
+          fuente?: string | null
+          id?: string
+          ideal_conocer_gente?: boolean
+          lugar_id?: string | null
+          precio?: string | null
+          se_repite_cada_semana?: boolean
+          titulo?: string
+          zona_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "planes_lugar_id_fkey"
+            columns: ["lugar_id"]
+            isOneToOne: false
+            referencedRelation: "lugares"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "planes_zona_id_fkey"
+            columns: ["zona_id"]
+            isOneToOne: false
+            referencedRelation: "barrios"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -120,6 +403,63 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      tramites: {
+        Row: {
+          como_se_pide: string | null
+          created_at: string
+          enlace_oficial: string | null
+          fecha_revision: string | null
+          fuente: string | null
+          id: string
+          nombre: string
+          orden: number | null
+          organismo: string | null
+          para_quien: string | null
+          que_llevar: string | null
+          si_vienes_de_otro_pais: string | null
+          tramite_previo_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          como_se_pide?: string | null
+          created_at?: string
+          enlace_oficial?: string | null
+          fecha_revision?: string | null
+          fuente?: string | null
+          id?: string
+          nombre: string
+          orden?: number | null
+          organismo?: string | null
+          para_quien?: string | null
+          que_llevar?: string | null
+          si_vienes_de_otro_pais?: string | null
+          tramite_previo_id?: string | null
+        }
+        Update: {
+          como_se_pide?: string | null
+          created_at?: string
+          enlace_oficial?: string | null
+          fecha_revision?: string | null
+          fuente?: string | null
+          id?: string
+          nombre?: string
+          orden?: number | null
+          organismo?: string | null
+          para_quien?: string | null
+          que_llevar?: string | null
+          si_vienes_de_otro_pais?: string | null
+          tramite_previo_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tramites_tramite_previo_id_fkey"
+            columns: ["tramite_previo_id"]
+            isOneToOne: false
+            referencedRelation: "tramites"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
