@@ -31,6 +31,7 @@ export type Database = {
           origin: string
           sample_key: string
         }
+        ComputedFields: never
         Insert: {
           arrival?: string
           availability?: string[]
@@ -83,6 +84,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age_range?: string
           arrival?: string
@@ -126,6 +128,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
